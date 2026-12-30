@@ -21,9 +21,8 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid #1414
 .odo button:active{transform:translateY(4px);box-shadow:0 1px #141414}
 /* each year owns its colour as a full-width band, so nothing recolours over time */
 section{background:var(--c);box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}
-h2{font-size:clamp(30px,3.6vw,50px);line-height:1.06;margin:0 0 .5em;letter-spacing:-.02em;font-weight:600}
 section p{margin:0 0 1em;max-width:58ch}ul{list-style:none;margin:8px 0 0;padding:0}li{border-top:2px solid #141414;padding:9px 0}li a{font-weight:600;display:block}
-.l{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}.lw svg{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.35em}.lw path{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.l button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
+.l{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}.l button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
 @media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);gap:0}.odo{height:auto;padding-block:12px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 14px;background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}.name{grid-column:1/-1}.y{font-size:24vw}.b{flex-direction:column;gap:9px;margin-bottom:6px}.odo button{padding:4px 14px;min-height:44px}section{min-height:62svh;justify-content:flex-start;scroll-margin-top:var(--h)}section:last-child{min-height:calc(100svh - var(--h,0px))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="g"><div class="odo"><h1 class="name">Arthur Conmy</h1><div class="y" id="y" role="img"></div><div class="b"><button id="dn" aria-label="Back one year">−1</button><button id="up" aria-label="Forward one year" hidden>+1</button></div></div><main id="m"><noscript><p>I am a Member of Technical Staff at Anthropic. I work on alignment incidents. <a href="https://scholar.google.com/citations?user=n4HIyXQAAAAJ">Scholar</a></p></noscript></main></div>
@@ -68,15 +67,15 @@ document.addEventListener('click', e => {
 });
 {
 const by=y=>`<ul>${Object.values(P).filter(p=>p[1]==y).map(p=>`<li>${a(p[2],p[0])}${p[3]}</li>`).join('')}</ul>`;
-const S=[[2021,'#ffd23f','Maths, then Meta',`<p>I studied mathematics at Trinity College Cambridge, and interned at Meta as a software engineer in 2021.</p>`],
-[2022,'#ff9eb5','Redwood Research and the first circuits','<p>I started in mechanistic interpretability, working out how GPT-2 Small identifies an indirect object.</p>'+by(2022)],
-[2023,'#7fd1ff','Circuits found automatically, then Google DeepMind','<p>Early mechanistic interpretability, before the wave of large-scale sparse autoencoder work. I joined Google DeepMind this year.</p>'+by(2023)],
-[2024,'#b9a5ff','Sparse autoencoders at scale','<p>Interpretability tools at Google DeepMind. I have been a MATS mentor since MATS 6.0.</p>'+by(2024)],
-[2025,'#ff8a4c','Reasoning, and a more pragmatic view','<p>How models reason, whether what they write is what they think, and post-training for Gemini.</p>'+by(2025)],
-[2026,'#6ee0a8','From Google DeepMind to Anthropic',`<p>I left Google DeepMind to work on alignment incidents at Anthropic: triaging signs of misalignment in training, then looking for root-cause fixes rather than whack-a-mole patches. ${a(LINKS.why,'Teaching Claude Why')} is a public example.</p>`+by(2026)],
-[2027,'#ffffff','',`<p>I'm a ${AGE} year old AI researcher based in ${CITY}. I am a Member of Technical Staff at Anthropic. I work on alignment incidents.</p><p>The main way I mentor people is the Anthropic Fellows Program. If you want to work with me, ${a(FELLOWS,'apply there')}.</p><div class="l">${a(LINKS.scholar,'Scholar')}${a(LINKS.x,'Twitter')}<a class="lw" href="${LINKS.lw}" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><path d="M4.5 7v10h4.5M10.5 7l2 10 2.5-8 2.5 8 2-10"/></svg>LessWrong</a><button data-email>Email</button>${a(LINKS.feedback,'Anonymous feedback')}</div>`]].reverse();
+const S=[[2021,'#ffd23f',`<p>I studied mathematics at Trinity College Cambridge, and interned at Meta as a software engineer in 2021.</p>`],
+[2022,'#ff9eb5','<p>I started in mechanistic interpretability at Redwood Research, working out how GPT-2 Small identifies an indirect object.</p>'+by(2022)],
+[2023,'#7fd1ff','<p>Early mechanistic interpretability, before the wave of large-scale sparse autoencoder work. I joined Google DeepMind this year.</p>'+by(2023)],
+[2024,'#b9a5ff','<p>Interpretability tools at Google DeepMind. I have been a MATS mentor since MATS 6.0.</p>'+by(2024)],
+[2025,'#ff8a4c','<p>How models reason, whether what they write is what they think, and post-training for Gemini.</p>'+by(2025)],
+[2026,'#6ee0a8',`<p>I left Google DeepMind to work on alignment incidents at Anthropic: triaging signs of misalignment in training, then looking for root-cause fixes rather than whack-a-mole patches. ${a(LINKS.why,'Teaching Claude Why')} is a public example.</p>`+by(2026)],
+[2027,'#ffffff',`<p>I'm a ${AGE} year old AI researcher based in ${CITY}. I am a Member of Technical Staff at Anthropic. I work on alignment incidents.</p><p>The main way I mentor people is the Anthropic Fellows Program. If you want to work with me, ${a(FELLOWS,'apply there')}.</p><div class="l">${a(LINKS.scholar,'Scholar')}${a(LINKS.x,'Twitter')}${a(LINKS.lw,'LessWrong')}<button data-email>Email</button>${a(LINKS.feedback,'Anonymous feedback')}</div>`]].reverse();
 const $=i=>document.getElementById(i);
-$('m').innerHTML=S.map(([y,c,h,b])=>`<section id="y${y}" style="--c:${c}">${h&&`<h2>${h}</h2>`}${b}</section>`).join('');
+$('m').innerHTML=S.map(([y,c,b])=>`<section id="y${y}" aria-label="${y}" style="--c:${c}">${b}</section>`).join('');
 $('y').innerHTML='202'.split('').map(d=>`<div class="d"><span>${d}</span></div>`).join('')+`<div class="d"><div id="r">${S.map(s=>`<span>${s[0]%10}</span>`).join('')}</div></div>`;
 let i=-1;const secs=[...document.querySelectorAll('section')];
 const set=()=>{const h=innerHeight*.55;let k=0;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<h)k=j});if(scrollY+innerHeight>document.documentElement.scrollHeight-4)k=S.length-1;if(k==i)return;i=k;$('r').style.transform=`translateY(${-k*1.08}em)`;$('y').setAttribute('aria-label',S[k][0]);
