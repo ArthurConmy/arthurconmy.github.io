@@ -55,7 +55,6 @@ const P = {
   sub: ['Explaining Subliminal Learning', 2026, 'https://arxiv.org/abs/2606.00995', 'Subliminal learning is steering vector distillation']
 };
 const now = new Date();
-const AGE = now.getFullYear() - 2001 - (now.getMonth() === 0 && now.getDate() < 10 ? 1 : 0);
 const CITY = now >= new Date(2026, 10, 14) ? 'SF' : 'London';
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`;
 document.addEventListener('click', e => {
@@ -73,7 +72,7 @@ const S=[[2021,'#ffd23f',`<p>I studied mathematics at Trinity College Cambridge,
 [2024,'#b9a5ff','<p>Interpretability tools at Google DeepMind. I have been a MATS mentor since MATS 6.0.</p>'+by(2024)],
 [2025,'#ff8a4c','<p>How models reason, whether what they write is what they think, and post-training for Gemini.</p>'+by(2025)],
 [2026,'#6ee0a8',`<p>I left Google DeepMind to work on alignment incidents at Anthropic: triaging signs of misalignment in training, then looking for root-cause fixes rather than whack-a-mole patches. ${a(LINKS.why,'Teaching Claude Why')} is a public example.</p>`+by(2026)],
-[2027,'#ffffff',`<p>I'm a ${AGE} year old AI researcher based in ${CITY}. I am a Member of Technical Staff at Anthropic. I work on alignment incidents.</p><p>The main way I mentor people is the Anthropic Fellows Program. If you want to work with me, ${a(FELLOWS,'apply there')}.</p><div class="l">${a(LINKS.scholar,'Scholar')}${a(LINKS.x,'Twitter')}${a(LINKS.lw,'LessWrong')}<button data-email>Email</button>${a(LINKS.feedback,'Anonymous feedback')}</div>`]].reverse();
+[2027,'#ffffff',`<p>I'm an AI researcher based in ${CITY}. I am a Member of Technical Staff at Anthropic. I work on alignment incidents.</p><p>The main way I mentor people is the Anthropic Fellows Program. If you want to work with me, ${a(FELLOWS,'apply there')}.</p><div class="l">${a(LINKS.scholar,'Scholar')}${a(LINKS.x,'Twitter')}${a(LINKS.lw,'LessWrong')}<button data-email>Email</button>${a(LINKS.feedback,'Anonymous feedback')}</div>`]].reverse();
 const $=i=>document.getElementById(i);
 $('m').innerHTML=S.map(([y,c,b])=>`<section id="y${y}" aria-label="${y}" style="--c:${c}">${b}</section>`).join('');
 $('y').innerHTML='202'.split('').map(d=>`<div class="d"><span>${d}</span></div>`).join('')+`<div class="d"><div id="r">${S.map(s=>`<span>${s[0]%10}</span>`).join('')}</div></div>`;
